@@ -1,18 +1,34 @@
 
+import os
 import sqlite3
 import json
 from pathlib import Path
 from datetime import datetime, timezone
 
 
-DB_PATH = Path(__file__).resolve().parent / "scamshield_history.db"
+# ==============================
+# DATABASE CONFIGURATION
+# ==============================
 
+if os.getenv("VERCEL"):
+    DB_PATH = Path("/tmp/scamshield_history.db")
+else:
+    DB_PATH = Path(__file__).resolve().parent / "scamshield_history.db"
+
+
+# ==============================
+# DATABASE CONNECTION
+# ==============================
 
 def get_connection():
-    connection = sqlite3.connect(DB_PATH)
+    connection = sqlite3.connect(str(DB_PATH))
     connection.row_factory = sqlite3.Row
     return connection
 
+
+# ==============================
+# INITIALIZE DATABASE
+# ==============================
 
 def initialize_database():
     connection = get_connection()
@@ -34,6 +50,10 @@ def initialize_database():
     connection.commit()
     connection.close()
 
+
+# ==============================
+# SAVE SCAN
+# ==============================
 
 def save_scan(scan_type: str, input_text: str, result: dict):
     connection = get_connection()
@@ -74,6 +94,10 @@ def save_scan(scan_type: str, input_text: str, result: dict):
     connection.close()
 
 
+# ==============================
+# GET ALL SCANS
+# ==============================
+
 def get_all_scans():
     connection = get_connection()
 
@@ -99,7 +123,10 @@ def get_all_scans():
     return history
 
 
-# Delete one scan using its ID
+# ==============================
+# DELETE ONE SCAN
+# ==============================
+
 def delete_scan(scan_id: int):
     connection = get_connection()
 
@@ -115,7 +142,10 @@ def delete_scan(scan_id: int):
     return deleted
 
 
-# Delete all scan history
+# ==============================
+# DELETE ALL SCANS
+# ==============================
+
 def delete_all_scans():
     connection = get_connection()
 
