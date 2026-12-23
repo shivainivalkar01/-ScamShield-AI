@@ -63,8 +63,8 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:3000",
         "https://scam-shield-ai-self.vercel.app",
-        "https://scam-shield-p341q81ib-shivainivalkar01.vercel.app",
     ],
+    allow_origin_regex=r"^https://scam-shield-[a-z0-9]+-shivainivalkar01\.vercel\.app$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
