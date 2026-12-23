@@ -54,9 +54,16 @@ app = FastAPI(
 )
 
 
+# ==============================
+# CORS CONFIGURATION
+# ==============================
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=[
+        "http://localhost:3000",
+        "https://scam-shield-ai-self.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -112,7 +119,6 @@ def get_gemini_analysis(
             api_key=GEMINI_API_KEY
         )
 
-        # Limit input size
         scan_input = scan_input[:12000]
 
         scanner_data = json.dumps(

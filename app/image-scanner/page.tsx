@@ -133,7 +133,7 @@ export default function ImageScanner() {
       setStatus("Analyzing image text with Python and Gemini AI...");
 
       const response = await fetch(
-        "http://127.0.0.1:8000/scan/image",
+        `${process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000"}/scan/image`,
         {
           method: "POST",
           headers: {
