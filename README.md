@@ -1,36 +1,154 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ScamShield AI – Online Scam Detection System
+
+**An AI-powered platform to detect suspicious URLs, messages, emails, and text extracted from images.**
+
+[Live Demo](https://scam-shield-ai-self.vercel.app/) | [GitHub Repository](https://github.com/shivainivalkar01/-ScamShield-AI)
+
+## About the Project
+
+ScamShield AI is a web-based scam detection system designed to help users identify potentially fraudulent and suspicious online content.
+
+It combines Python-based detection logic, Google Gemini AI, and VirusTotal threat intelligence to analyze submitted content and provide risk assessments.
+
+## Key Features
+
+- **URL Scanner:** Analyzes URLs for suspicious patterns and potential threats.
+- **Message Scanner:** Detects suspicious language and common scam indicators.
+- **Email Scanner:** Analyzes email content for possible phishing attempts.
+- **Image Scanner:** Extracts text from uploaded images using OCR and analyzes the extracted content.
+- **AI-Powered Analysis:** Uses Google Gemini for additional contextual analysis.
+- **Threat Intelligence:** Integrates VirusTotal for URL threat checks.
+- **Dashboard:** Displays scan statistics and visual summaries.
+- **Scan History:** Provides access to previous scan results.
+
+## Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | Next.js, React.js, TypeScript |
+| Styling | Tailwind CSS |
+| Backend | Python, FastAPI |
+| AI Integration | Google Gemini API |
+| Threat Intelligence | VirusTotal API |
+| Database | SQLite |
+| Visualization | Recharts |
+| Icons | Lucide React |
+| Deployment | Vercel |
+| Version Control | Git, GitHub |
+
+## Project Architecture
+
+- Frontend: Next.js application for user interaction and displaying scan results.
+- Backend: FastAPI application for processing scan requests.
+- Detection: Python-based analysis modules for URLs, messages, emails, and image-extracted text.
+- AI: Gemini provides additional contextual analysis.
+- Threat Intelligence: VirusTotal helps identify potentially malicious URLs.
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js
+- Python
+- npm
+- Google Gemini API key
+- VirusTotal API key
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/shivainivalkar01/-ScamShield-AI.git
+cd -ScamShield-AI
+```
+
+### 2. Install Frontend Dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure Backend
+
+```bash
+cd backend
+python -m venv venv
+```
+
+Activate the virtual environment on Windows:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file inside the `backend` folder:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+VIRUSTOTAL_API_KEY=your_virustotal_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+Add the frontend environment variable in the project's root `.env.local` file:
+
+```env
+NEXT_PUBLIC_API_URL=https://scam-shield-kappa-ruddy.vercel.app
+```
+
+Never commit actual API keys or secret credentials to GitHub.
+
+### 5. Run the Backend
+
+From the `backend` directory:
+
+```bash
+python -m uvicorn main:app --reload
+```
+
+### 6. Run the Frontend
+
+Open another terminal in the project root:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## API Endpoints
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Backend information |
+| GET | `/health` | Backend health check |
+| POST | `/scan/url` | Scan a URL |
+| POST | `/scan/message` | Scan a message |
+| POST | `/scan/email` | Scan an email |
+| POST | `/scan/image` | Scan text extracted from an image |
+| GET | `/history` | Retrieve scan history |
+| DELETE | `/history` | Clear scan history |
+| DELETE | `/history/{scan_id}` | Delete a specific scan |
 
-## Learn More
+## Disclaimer
 
-To learn more about Next.js, take a look at the following resources:
+ScamShield AI is an educational and awareness tool. Its results are not guaranteed to identify every scam or malicious activity. Always verify suspicious content through trusted sources before taking action.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Future Enhancements
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Improve scam detection accuracy.
+- Add more threat intelligence integrations.
+- Enhance reporting and analytics.
+- Improve persistent scan history storage.
 
-## Deploy on Vercel
+## Author
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Shivai Nivalkar**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[GitHub](https://github.com/shivainivalkar01)
